@@ -1,0 +1,61 @@
+#summary Setting up a Windows 7 64 bit build environment
+
+This page documents how to setup a Windows environment so you can build Python C extensions for both 32 and 64 bit.  Microsoft's compilers are used where possible with MinGW used for when they are not compatible.
+
+Download and install Python releases from http://www.python.org/download/releases/
+  * 32 bit versions of 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.3  Install in default directory eg c:\python26
+  * 64 bit versions of 2.6, 2.7, 3.1, 3.2, 3.3  Install in default directory with -64 suffix eg c:\python26-64
+
+Download and install MinGW
+  * Grab from http://sourceforge.net/projects/mingw/files/ as mingw-get-inst in automated installer
+  * Install to c:\MinGW (default)
+
+Add c:\MinGW\bin to your path
+
+Grab pexports from the MinGW downloads page and put in c:\MinGW\bin (it is useful to have 7zip installed to extract the .tar.lzma file)
+
+It is imperative that the Microsoft compilers used correspond to Visual Studio 2008 and not any earlier or later version.
+
+Download Microsoft Visual Studio Express 2008 edition (*not* 2010).  Currently a tab at http://www.microsoft.com/express/Downloads/ with a filename of VS2008ExpressWithSP1ENUX1504728.iso
+
+Install Visual C++ from that in default directories
+
+Download the Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1 (ISO) currently [http://www.microsoft.com/downloads/en/details.aspx?FamilyID=71deb800-c591-4f97-a900-bea146e4fae1 here] and get the AMD64 version with a filename of GRMSDKX_EN_DVD.iso.  Make sure the version stated on the page is 7 *not* 7.1 or greater.
+
+Install from the SDK download selecting only Developer Tools > Windows Headers and Libraries, Visual C++ Compilers & Windows Development Tools (Win32).  Install into the default locations.
+
+For Python 3.3 now install Visual Studio Express 2010 edition - this will get you 32 bit compilations.  ISO is at http://go.microsoft.com/?linkid=9709969 named VS2010Express1.iso. Install the Windows SDK version 7.1 again in default directories (include 7.1 in the name).  7.1 is available from http://www.microsoft.com/en-us/download/details.aspx?id=8442
+
+Remove -mno-cygwin from Lib/distutils/cygwinccompiler.py in Python 2.3, 2.4 and 2.5
+
+Python 2.3 needs a library setup to work with MinGW::
+
+    cd c:\python23\libs
+    pexports c:\windows\syswow64\python23.dll > exports.def
+    dlltool --dllname python23.dll --def exports.def --output-lib libpython23.a
+    del exports.def
+
+
+If distutils barfs over the version of MinGW then edit lib\distutils\version.py in Python 2.3, 2.4
+
+At line 100, replace::
+
+    version_re = re.compile(r'^(\d+) \. (\d+) (\. (\d+))? ([ab](\d+))?$',
+                        re.VERBOSE)
+
+with::
+
+    version_re = re.compile(r'^(\d+) \. (\d+) (\. (\d+))? (\. (\d+))?$',
+                            re.VERBOSE)
+
+You should now be able to build APSW.::
+
+    mingw32-make compile-win
+
+
+When building APSW there is an extra setup.py command named win64hackvars that sets up the necessary environment variables.  Consequently you can do this::
+
+    python setup.py win64hackvars build install
+
+
+As an alternative you can also manually set the environment variables - look for win64hackvars in http://code.google.com/p/apsw/source/browse/setup.py
