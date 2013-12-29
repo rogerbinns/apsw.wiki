@@ -1,0 +1,36 @@
+#summary The steps to go through to make a release
+
+    * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
+
+    * Update Makefile: Update the version number at the top of the Makefile. Run `make header` to ensure the header file is updated. Edit `doc/index.rst` to set release date and minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
+
+    * Check it works: Edit megatest.py near the bottom to ensure it includes all supported SQLite and Python versions. Run it and check test output. On Windows, run `make compile-win` will run all tests. 
+
+    * Update in local directory: Ensure you build and run the tests with the supported SQLite version. Output from the example program will end up in the HTML file and needs to have correct versions etc. 
+
+    * Check no public symbols `make showsymbols` should be clear 
+
+    * `touch *.py src/* ;make docs` check docs are ok 
+
+    * `make dpkg-bin` to ensure the PPA builds will work
+
+    * Commit: This is the last chance to make changes for the release. Do your hg commit to save all changes. 
+
+    * Make the release tag: `git tag -a VERSION` example: `git tag -a 3.6.17-r1`
+
+    * Push commits: `git push --tags`
+
+    * `rm -rf dist` to clear out dist directory. 
+
+    * Make the doc+source release: `make source`. This populates the dist directory 
+
+    * Make the Windows binaries
+         ** `git pull`
+         ** Build: `make compile-win`. 
+         ** Copy the resulting `dist/setup...` files to dist on the host. 
+
+    * Create github release and upload source and Windows binaries.  *XXXX*  check creation of sigs
+
+    * Update online doc ; `make publish ; cd ../apsw-publish ; git commit -am release; git status ; git push` 
+
+    * Deprecate old uploads. Update the homepage to mention the new release. Send announcement to mailing list. 
