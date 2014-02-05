@@ -12,8 +12,6 @@
 
     * `touch *.py src/* ;make docs` check docs are ok 
 
-    * `make dpkg-bin` to ensure the PPA builds will work
-
     * Commit: This is the last chance to make changes for the release. Do your hg commit to save all changes. 
 
     * Make the release tag: `git tag -a VERSION` example: `git tag -a 3.6.17-r1`
@@ -29,8 +27,10 @@
          ** Build: `make compile-win`. 
          ** Copy the resulting `dist/setup...` files to dist on the host. 
 
-    * Create github release and upload source and Windows binaries.  *XXXX*  check creation of sigs
+    * `make release` to sign everything in dist directory.
+
+    * Create github release and upload source and Windows binaries.
 
     * Update online doc ; `make publish ; cd ../apsw-publish ; git commit -am release; git status ; git push` 
 
-    * Deprecate old uploads. Update the homepage to mention the new release. Send announcement to mailing list. 
+    * Send announcement to mailing list. 
