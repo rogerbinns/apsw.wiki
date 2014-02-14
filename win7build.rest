@@ -24,7 +24,7 @@ Download the Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1 (ISO
 
 Install from the SDK download selecting only Developer Tools > Windows Headers and Libraries, Visual C++ Compilers & Windows Development Tools (Win32).  Install into the default locations.
 
-For Python 3.3 now install Visual Studio Express 2010 edition - this will get you 32 bit compilations.  ISO is at http://go.microsoft.com/?linkid=9709969 named VS2010Express1.iso. Install the Windows SDK version 7.1 again in default directories (include 7.1 in the name).  7.1 is available from http://www.microsoft.com/en-us/download/details.aspx?id=8442
+For Python 3.3+ now install Visual Studio Express 2010 edition - this will get you 32 bit compilations.  ISO is at http://go.microsoft.com/?linkid=9709969 named VS2010Express1.iso. Install the Windows SDK version 7.1 again in default directories (include 7.1 in the name).  7.1 is available from http://www.microsoft.com/en-us/download/details.aspx?id=8442  After a Windows update the 64 bit compilers will end up deleted.  They can be reinstalled from http://support.microsoft.com/kb/2519277
 
 Remove -mno-cygwin from Lib/distutils/cygwinccompiler.py in Python 2.3, 2.4 and 2.5
 
