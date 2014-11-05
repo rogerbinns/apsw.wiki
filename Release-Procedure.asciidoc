@@ -14,9 +14,7 @@
 
     * Commit: This is the last chance to make changes for the release. Do your hg commit to save all changes. 
 
-    * Make the release tag: `git tag -a VERSION` example: `git tag -a 3.6.17-r1`
-
-    * Push commits: `git push --tags`
+    * Tag the release: `make pushtag`
 
     * `rm -rf dist` to clear out dist directory. 
 
