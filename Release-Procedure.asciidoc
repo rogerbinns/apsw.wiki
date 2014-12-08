@@ -12,7 +12,7 @@
 
     * `touch *.py src/* ;make docs` check docs are ok 
 
-    * Commit: This is the last chance to make changes for the release. Do your hg commit to save all changes. 
+    * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
 
     * Tag the release: `make tagpush`
 
