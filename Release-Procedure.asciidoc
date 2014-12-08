@@ -14,7 +14,7 @@
 
     * Commit: This is the last chance to make changes for the release. Do your hg commit to save all changes. 
 
-    * Tag the release: `make pushtag`
+    * Tag the release: `make tagpush`
 
     * `rm -rf dist` to clear out dist directory. 
 
