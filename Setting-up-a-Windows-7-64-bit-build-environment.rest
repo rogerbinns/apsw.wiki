@@ -1,14 +1,14 @@
 This page documents how to setup a Windows environment so you can build Python C extensions for both 32 and 64 bit.  Microsoft's compilers are used where possible with MinGW used for when they are not compatible.
 
 Download and install Python releases from http://www.python.org/download/releases/
-  * 32 bit versions of 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.3, 3.4  Install in default directory eg c:\python26
-  * 64 bit versions of 2.6, 2.7, 3.1, 3.2, 3.3, 3.4  Install in default directory with -64 suffix eg c:\python26-64
+  * 32 bit versions of 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.3, 3.4  Install in default directory eg c:\\python26
+  * 64 bit versions of 2.6, 2.7, 3.1, 3.2, 3.3, 3.4  Install in default directory with -64 suffix eg c:\\python26-64
 
 Download and install MinGW
   * Grab from http://sourceforge.net/projects/mingw/files/ as mingw-get-inst in automated installer
-  * Install to c:\MinGW (default)
+  * Install to c:\\MinGW (default)
 
-Add c:\MinGW\bin to your path
+Add c:\\MinGW\\bin to your path
 
 Grab pexports from the MinGW downloads page and put in c:\MinGW\bin (it is useful to have 7zip installed to extract the .tar.lzma file)
 
@@ -28,13 +28,13 @@ Remove -mno-cygwin from Lib/distutils/cygwinccompiler.py in Python 2.3, 2.4 and 
 
 Python 2.3 needs a library setup to work with MinGW::
 
-    cd c:\python23\libs
-    pexports c:\windows\syswow64\python23.dll > exports.def
+    cd c:\\python23\\libs
+    pexports c:\\windows\\syswow64\\python23.dll > exports.def
     dlltool --dllname python23.dll --def exports.def --output-lib libpython23.a
     del exports.def
 
 
-If distutils barfs over the version of MinGW then edit lib\distutils\version.py in Python 2.3, 2.4
+If distutils barfs over the version of MinGW then edit lib\\distutils\\version.py in Python 2.3, 2.4
 
 At line 100, replace::
 
@@ -56,4 +56,4 @@ When building APSW there is an extra setup.py command named win64hackvars that s
     python setup.py win64hackvars build install
 
 
-As an alternative you can also manually set the environment variables - look for win64hackvars in http://code.google.com/p/apsw/source/browse/setup.py
+As an alternative you can also manually set the environment variables - look for win64hackvars in https://github.com/rogerbinns/apsw/blob/master/setup.py
