@@ -28,8 +28,8 @@ Remove -mno-cygwin from Lib/distutils/cygwinccompiler.py in Python 2.3, 2.4 and 
 
 Python 2.3 needs a library setup to work with MinGW::
 
-    cd c:\\python23\\libs
-    pexports c:\\windows\\syswow64\\python23.dll > exports.def
+    cd c:\python23\libs
+    pexports c:\windows\syswow64\python23.dll > exports.def
     dlltool --dllname python23.dll --def exports.def --output-lib libpython23.a
     del exports.def
 
