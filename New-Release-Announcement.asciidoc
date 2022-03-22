@@ -2,7 +2,7 @@
 
 APSW `VERSION` is now available. The home page is at https://github.com/rogerbinns/apsw which includes full documentation, source and binary distributions for Windows (CPython 2.3+, 3.1+).
 
-APSW is a wrapper around SQLite that provides all SQLite API functionality in Python.  It is not DBAPI compliant as it provides SQLite semantics.  pysqlite provides DBAPI semantics.  You can see the two approaches contrasted at https://rogerbinns.github.io/apsw/pysqlite.html
+APSW is a wrapper around SQLite that provides all SQLite API functionality in Python.  It is not DBAPI compliant as it provides SQLite semantics.  sqlite3 provides DBAPI semantics.  You can see the two approaches contrasted at https://rogerbinns.github.io/apsw/pysqlite.html
 
 Changelist is below and a clickable version at https://rogerbinns.github.io/apsw/changes.html
 
