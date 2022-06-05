@@ -18,6 +18,8 @@
 
     * Tag the release: `make tagpush`
 
+    * Build and publish to test PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-testpypi.yml
+
     * `rm -rf dist` to clear out dist directory. 
 
     * Make the doc+source release: `make source`. This populates the dist directory 
@@ -34,3 +36,5 @@
     * Update online doc ; `make publish ; cd ../apsw-publish ; git commit -am release; git status ; git push` 
 
     * Send announcement to mailing list. 
+
+    * Publish to PyPi https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
