@@ -14,26 +14,25 @@
 
     * `touch \*.py src/*.c ;make docs` check docs are ok 
 
+    * Verify github actions for test pypi and pypi builds are identical (except upload details)
+
+    * Build and publish to test PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-testpypi.yml
+
     * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
 
     * Tag the release: `make tagpush`
-
-    * Build and publish to test PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-testpypi.yml
 
     * `rm -rf dist` to clear out dist directory. 
 
     * Make the doc+source release: `make source`. This populates the dist directory 
 
-    * Make the Windows binaries
-         ** `git pull`
-         ** Build: `make compile-win`. 
-         ** Copy the resulting `dist/setup...` files to dist on the host. 
-
     * `make release` to sign everything in dist directory.
 
-    * Create github release and upload source and Windows binaries.
+    * Create github release and upload source
 
     * Update online doc ; `make publish ; cd ../apsw-publish ; git commit -am release; git status ; git push` 
+
+    * Build and publish to PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
 
     * Send announcement to mailing list. 
 
