@@ -35,5 +35,3 @@
     * Build and publish to PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
 
     * Send announcement to mailing list. 
-
-    * Publish to PyPi https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
