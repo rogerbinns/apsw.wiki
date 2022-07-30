@@ -16,6 +16,8 @@
 
     * Verify github actions for test pypi and pypi builds are identical (except upload details)
 
+        diff -u .github/workflows/build-testpypi.yml .github/workflows/build-pypi.yml
+
     * Build and publish to test PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-testpypi.yml
 
     * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
