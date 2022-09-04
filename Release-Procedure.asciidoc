@@ -14,13 +14,13 @@
 
     * `touch \*.py src/*.c ;make docs` check docs are ok 
 
+    * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
+
     * Verify github actions for test pypi and pypi builds are identical (except upload details)
 
         diff -u .github/workflows/build-testpypi.yml .github/workflows/build-pypi.yml
 
     * Build and publish to test PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-testpypi.yml
-
-    * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
 
     * Tag the release: `make tagpush`
 
@@ -36,4 +36,4 @@
 
     * Build and publish to PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
 
-    * Send announcement to mailing list. 
+    * Send announcement to mailing list, copying changes from published doc so links are correct
