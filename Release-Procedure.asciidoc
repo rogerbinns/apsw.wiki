@@ -30,9 +30,9 @@
 
     * `make release` to sign everything in dist directory.
 
-    * Create github release and upload source
-
     * Update online doc ; `make publish ; cd ../apsw-publish ; git commit -am release; git status ; git push` 
+
+    * Create github release and upload source
 
     * Build and publish to PyPI https://github.com/rogerbinns/apsw/actions/workflows/build-pypi.yml
 
