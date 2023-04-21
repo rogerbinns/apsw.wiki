@@ -1,5 +1,7 @@
 #summary The steps to go through to make a release
 
+    * `make stubtest` to verify type stubs are sensible
+
     * `make unwrapped` to find unwrapped SQLite APIs
 
     * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
