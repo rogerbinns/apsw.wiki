@@ -1,5 +1,7 @@
 #summary The steps to go through to make a release
 
+    * `env CFLAGS=-Wshadow python3 setup.py build_ext --inplace --force --debug` to ensure no shadowed variables
+
     * `make stubtest` to verify type stubs are sensible
 
     * `make unwrapped` to find unwrapped SQLite APIs
