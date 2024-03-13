@@ -1,5 +1,7 @@
 #summary The steps to go through to make a release
 
+    * Build against latest Python dev release to check compiler warnings and changed APIs
+
     * `env CFLAGS=-Wshadow python3 setup.py build_ext --inplace --force --debug` to ensure no shadowed variables
 
     * `make stubtest` to verify type stubs are sensible
