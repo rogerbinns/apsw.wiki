@@ -2,6 +2,11 @@
 
     * Build against latest Python dev release to check compiler warnings and changed APIs
 
+    * More extensive tests
+
+        make pycoverage
+        make coverage
+
     * `env CFLAGS=-Wshadow python3 setup.py build_ext --inplace --force --debug` to ensure no shadowed variables
 
     * `make stubtest` to verify type stubs are sensible
