@@ -1,6 +1,6 @@
 #summary The steps to go through to make a release
 
-    * Build against latest Python dev release to check compiler warnings and changed APIs
+    * Build against latest Python alpha/beta dev release to check compiler warnings and changed APIs
 
     * More extensive tests
 
