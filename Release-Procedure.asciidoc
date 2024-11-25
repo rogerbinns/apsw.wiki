@@ -17,7 +17,7 @@
 
     * Update Makefile: Update the version number and release date at the top of the Makefile. Run `make header` to ensure the header file is updated. Edit `doc/about.rst` to set minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
 
-    * `make fulltest valgrind1` to check for deeper issues
+    * `make fulltest` to check for deeper issues
 
     * Check it works: Edit megatest.py near the bottom to ensure it includes all supported SQLite and Python versions. Run it and check test output. On Windows, run `make compile-win` will run all tests. 
 
