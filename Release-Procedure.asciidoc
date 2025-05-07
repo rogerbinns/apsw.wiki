@@ -1,5 +1,9 @@
 #summary The steps to go through to make a release
 
+    * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
+
+    * Update Makefile: Update the version number and release date at the top of the Makefile. Run `make header` to ensure the header file is updated. Edit `doc/about.rst` to set minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
+
     * Build against latest Python alpha/beta dev release to check compiler warnings and changed APIs
 
     * More extensive tests
@@ -12,10 +16,6 @@
     * `make stubtest` to verify type stubs are sensible
 
     * `make unwrapped` to find unwrapped SQLite APIs
-
-    * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
-
-    * Update Makefile: Update the version number and release date at the top of the Makefile. Run `make header` to ensure the header file is updated. Edit `doc/about.rst` to set minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
 
     * `make fulltest` to check for deeper issues
 
