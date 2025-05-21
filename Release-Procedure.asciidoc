@@ -1,5 +1,11 @@
 #summary The steps to go through to make a release
 
+A venv needs to be used.
+
+    * `make doc-depends` installs/updates the latest version of Sphinx and rtd_theme used for building the documentation
+
+    * `make dev-depends` installs/updates the latest version of tools for coverage etc
+
     * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
 
     * Update Makefile: Update the version number and release date at the top of the Makefile. Run `make header` to ensure the header file is updated. Edit `doc/about.rst` to set minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
