@@ -19,7 +19,7 @@ A venv needs to be used.
         make pycoverage
         make coverage
 
-    * `env CFLAGS=-Wshadow python3 setup.py build_ext --inplace --force --debug` to ensure no shadowed variables
+    * `env CFLAGS=-Wshadow python3 setup.py build_ext --inplace --force --enable-all-extensions --debug` to ensure no shadowed variables
 
     * `make stubtest` to verify type stubs are sensible
 
