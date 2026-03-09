@@ -8,10 +8,12 @@ A venv needs to be used.
 
     * Edit `tools/checksums.py` to add new SQLite releases and then run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
 
-    * Update Makefile: Update the version number and release date at the top of the Makefile. Run `make all` to ensure everything is updated. 
+    * Update Makefile: Update the version number and release date at the top of the Makefile. 
 
     * Edit `doc/about.rst` to set minimum supported SQLite version. Edit `src/apsw.c` to set #if check for minimum supported SQLite version
-
+ 
+    * Run `make all` to ensure everything is updated. 
+ 
     * Build against latest Python alpha/beta dev release to check compiler warnings and changed APIs
 
     * More extensive tests
