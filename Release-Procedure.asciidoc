@@ -37,7 +37,7 @@ A venv needs to be used.
 
     * Check no public symbols `make showsymbols` should be clear 
 
-    * `touch \*/*.py src/\*.c examnples/\*.py ;make docs` check docs are ok 
+    * `touch \*/*.py src/*.c ;make docs` check docs are ok 
 
     * Commit: This is the last chance to make changes for the release. Do your git commit to save all changes. 
 
