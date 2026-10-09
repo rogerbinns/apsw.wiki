@@ -6,7 +6,7 @@ A venv needs to be used.
 
     * `make dev-depends` installs/updates the latest version of tools for coverage etc
 
-    * Edit `tools/checksums.py` to add new **SQLite releases**, check **vec1** and **zlib**
+    * Edit `tools/checksums.py` to add new **SQLite releases**, check **zlib**
 
     * Run it. Add any lines it outputs to the checksums file. Run `setup.py fetch --all` to check checksums are picked up correctly. 
 
