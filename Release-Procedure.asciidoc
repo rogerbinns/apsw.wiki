@@ -31,6 +31,9 @@ A venv needs to be used.
 
     * `make fulltest` to check for deeper issues
 
+    * Verify on arch linux, after having done `sudo pacman -Syu` first to ensure everything is up to date.  This tends to have the 
+      most recent compiler versions
+
     * Check it works: Edit megatest.py near the bottom to ensure it includes all supported SQLite and Python versions. Run it and check test output. On Windows, run `make compile-win` will run all tests. 
 
     * Update in local directory: Ensure you build and run the tests with the supported SQLite version. Output from the example program will end up in the HTML file and needs to have correct versions etc. 
